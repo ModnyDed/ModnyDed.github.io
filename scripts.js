@@ -124,30 +124,28 @@ function smoothScrollTo(targetId) {
     }
 }
 
+// Функция для изменения темы (дополнительная функциональность)
+function toggleTheme() {
     const body = document.body;
     body.classList.toggle('dark-theme');
     
     // Сохраняем выбор темы в localStorage
     if (body.classList.contains('dark-theme')) {
-        localStorage.setItem('theme', 'dark');
         console.log('Тема изменена на темную');
-
     } else {
         localStorage.setItem('theme', 'light');
         console.log('Тема изменена на светлую');
     }
-
 }
 
 // Загрузка сохраненной темы при загрузке страницы
 function loadSavedTheme() {
-
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
         document.body.classList.add('dark-theme');
+
     }
 }
-
 
 // Инициализация при загрузке
 loadSavedTheme();
@@ -163,12 +161,27 @@ const darkThemeStyles = `
         .dark-theme header {
             background-color: #2d2d2d;
         }
+        
+        .dark-theme nav a {
+            color: #ffffff;
         }
         
         .dark-theme .feature-card,
+        .dark-theme .project-card,
+        .dark-theme .bio,
+        .dark-theme .skills,
         .dark-theme .experience {
             background-color: #2d2d2d;
+            color: #ffffff;
+        }
+        
+        .dark-theme .feature-card h3,
+        .dark-theme .project-card h3,
+        .dark-theme .bio h2,
         .dark-theme .skills h2,
+        .dark-theme .experience h2 {
+            color: #ffffff;
+        }
         
         .dark-theme .feature-card p,
         .dark-theme .project-card p,
